@@ -60,19 +60,10 @@ app.put("/books/:id", (req, res) => {
 
 app.delete("/books/:id", (req, res) => {
     const index = books.findIndex(b => b.id === Number(req.params.id));
-    if (index === -1) {
-        return res.status(404).json({ error: `no book with id ${req.params.id}` });
-    }
+    if (index === -1) return res.status(404).send(`Book ${req.params.id} not found`);
 
-
-
-    app.delete("/books/:id", (req, res) => {
-        const index = books.findIndex(b => b.id === Number(req.params.id));
-        if (index === -1) return res.status(404).send(`Book ${req.params.id} not found`);
-
-        books.splice(index, 1);
-        res.send(`Book ${req.params.id} deleted`);
-    });
+    books.splice(index, 1);
+    res.send(`Book ${req.params.id} deleted`);
 });
 
 app.listen(3000, (error) => {
